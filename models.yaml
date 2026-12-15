@@ -1,0 +1,44 @@
+# Source of truth for model variants deployed by ml-tooth-positioning.
+#
+# Each `variant` MUST match the directory name at the repo root (the directory
+# that contains the variant's Dockerfile, requirements.txt, model_assets/, etc.).
+# That same string is what clients send as `model_id` in the api-lambda request body
+# (see ml-final-pos-service API.md).
+#
+# To add a new variant: create the directory with its self-contained code + assets,
+# then append a new entry here. Terraform `for_each` over this list deploys one
+# Lambda per variant; the GitHub Actions workflow accepts `model_variant` as an
+# input and builds + pushes only the chosen one (per-variant ECR repository).
+#
+# `default` MUST point to one of the `variant` values listed below; that variant
+# is selected by api-lambda when the client doesn't supply `model_id`.
+#
+# `deprecated: true` is informational — the variant is still callable but the
+# /v1/predictions/models endpoint flags it for the client UI.
+
+default: pnnext_v15_v2_aws
+
+models:
+  - variant: pnnext_v2_aws
+    name: "PNPP v2"
+    description: "Original PointNeXt + Transformer decoder, 33 blocks, depth 4. Kept for rollback."
+    deprecated: true
+
+  - variant: pnnext_v8_v1_aws
+    name: "PNPP v8.1"
+    description: "PointNeXt + Transformer decoder with spatial-bias self-attention and cross-jaw reasoning."
+    deprecated: true
+
+  - variant: pnnext_v9_v1_aws
+    name: "PNPP v9.1"
+    description: "v8 based model trained with strong target-pose augmentation."
+    deprecated: true
+
+  - variant: pnnext_v15_v1_aws
+    name: "PNPP v15.1"
+    description: "Supports locked teeth during prediction, keeps locked outputs fixed, improves neighbor contact."
+    deprecated: true
+
+  - variant: pnnext_v15_v2_aws
+    name: "PNPP v15.2"
+    description: "Tooth positioning with mirror augmentation during training."

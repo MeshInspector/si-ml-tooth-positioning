@@ -12,4 +12,4 @@ Publicly available encryption source code (ECCN 5D002) is not subject to
 the U.S. Export Administration Regulations (EAR, section 742.15(b)).
 
 Cryptography in this repository:
-- None. This repository has no code yet.
+- None.

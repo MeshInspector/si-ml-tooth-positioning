@@ -1,0 +1,4 @@
+pnnext_v8_v1_aws/model_assets/checkpoints/checkpoint.pt filter=lfs diff=lfs merge=lfs -text
+pnnext_v9_v1_aws/model_assets/checkpoints/checkpoint.pt filter=lfs diff=lfs merge=lfs -text
+pnnext_v15_v1_aws/model_assets/checkpoints/checkpoint.pt filter=lfs diff=lfs merge=lfs -text
+pnnext_v15_v2_aws/model_assets/checkpoints/checkpoint.pt filter=lfs diff=lfs merge=lfs -text

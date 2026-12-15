@@ -1,0 +1,56 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+prepared/
+docker_output/
+outputs/
+tests/
+.env.venv/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+.DS_Store
+.env
+.env.*
+!.env.example
+lambda/dist/
+
+# IDE/editor files
+.idea/
+.vscode/
+
+# Terraform local artifacts
+.terraform/
+*.tfstate
+*.tfstate.*
+terraform.tfvars
+terraform.tfvars.json
+crash.log
+crash.*.log
+tfplan
+*.tfplan
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Python packaging
+build/
+dist/
+*.egg-info/
+wheels/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+.ref-service/
+.claude
