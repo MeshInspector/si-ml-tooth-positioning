@@ -1,6 +1,6 @@
 --index-url https://download.pytorch.org/whl/cpu
 --extra-index-url https://pypi.org/simple
 
-torch==2.6.0
+torch==2.12.1+cpu
 numpy==2.2.6
 jsonschema==4.25.1
