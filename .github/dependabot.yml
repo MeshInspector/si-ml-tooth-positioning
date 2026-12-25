@@ -1,0 +1,29 @@
+version: 2
+updates:
+  - package-ecosystem: pip
+    directories:
+      - "/pnnext_v15_v1_aws"
+      - "/pnnext_v15_v2_aws"
+      - "/pnnext_v2_aws"
+      - "/pnnext_v8_v1_aws"
+      - "/pnnext_v9_v1_aws"
+    schedule:
+      interval: weekly
+    groups:
+      pip:
+        patterns:
+          - "*"
+
+  - package-ecosystem: docker
+    directories:
+      - "/pnnext_v15_v1_aws"
+      - "/pnnext_v15_v2_aws"
+      - "/pnnext_v2_aws"
+      - "/pnnext_v8_v1_aws"
+      - "/pnnext_v9_v1_aws"
+    schedule:
+      interval: weekly
+    groups:
+      docker:
+        patterns:
+          - "*"
